@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>防爆柜统计表</title>
+  <style>
+    :root {
+      --bg: #f2f2f7;
+      --card: #ffffff;
+      --line: rgba(60,60,67,0.18);
+      --text: #1c1c1e;
+      --sub: #6e6e73;
+      --blue: #007aff;
+      --green: #34c759;
+      --orange: #ff9f0a;
+      --red: #ff3b30;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--text);
+      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "PingFang SC", "Microsoft YaHei", sans-serif;
+      -webkit-font-smoothing: antialiased;
+      padding: 20px 12px 36px;
+    }
+    .page {
+      max-width: 920px;
+      margin: 0 auto;
+    }
+    .title {
+      text-align: center;
+      font-size: 24px;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      margin: 4px 0 6px;
+    }
+    .subtitle {
+      text-align: center;
+      color: var(--sub);
+      font-size: 13px;
+      line-height: 1.5;
+      margin-bottom: 18px;
+    }
+    .section-title {
+      color: var(--sub);
+      font-size: 12px;
+      font-weight: 600;
+      margin: 18px 10px 8px;
+      letter-spacing: 0.01em;
+    }
+    .group {
+      background: var(--card);
+      border-radius: 14px;
+      overflow: hidden;
+      box-shadow: 0 1px 2px rgba(0,0,0,0.04);
+    }
+    .row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 13px 14px;
+      border-bottom: 1px solid var(--line);
+      font-size: 14px;
+      line-height: 1.35;
+    }
+    .row:last-child { border-bottom: none; }
+    .row .label { color: var(--text); }
+    .row .value {
+      color: var(--text);
+      font-weight: 600;
+      font-variant-numeric: tabular-nums;
+      text-align: right;
+    }
+    .value.blue { color: var(--blue); }
+    .value.green { color: var(--green); }
+    .value.orange { color: var(--orange); }
+    .value.red { color: var(--red); }
+
+    .table-wrap {
+      overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      table-layout: fixed;
+      font-size: 13px;
+    }
+    thead th {
+      background: #fafafa;
+      color: var(--sub);
+      font-weight: 600;
+      font-size: 12px;
+      padding: 11px 8px;
+      border-bottom: 1px solid var(--line);
+      text-align: center;
+      white-space: nowrap;
+    }
+    tbody td {
+      padding: 11px 8px;
+      border-bottom: 1px solid var(--line);
+      text-align: center;
+      vertical-align: middle;
+      line-height: 1.35;
+    }
+    tbody tr:last-child td { border-bottom: none; }
+    td.num {
+      text-align: right;
+      font-variant-numeric: tabular-nums;
+      white-space: nowrap;
+    }
+    td.remark {
+      color: var(--sub);
+      font-size: 12px;
+      white-space: normal;
+      word-break: break-word;
+    }
+    tr.total td {
+      background: #f7fbff;
+      font-weight: 700;
+    }
+    .footnote {
+      color: var(--sub);
+      font-size: 12px;
+      line-height: 1.5;
+      margin: 10px 10px 0;
+    }
+    @media (max-width: 640px) {
+      .title { font-size: 22px; }
+      .row { padding: 12px 13px; font-size: 13px; }
+      table { font-size: 12px; }
+      thead th { font-size: 11px; padding: 10px 6px; }
+      tbody td { padding: 10px 6px; }
+      td.remark { font-size: 11px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="page">
+    <div class="title">防爆柜统计表</div>
+
+    <div class="section-title">汇总</div>
+    <div class="group">
+      <div class="row">
+        <div class="label">总数量</div>
+        <div class="value">26 台</div>
+      </div>
+      <div class="row">
+        <div class="label">总价合计</div>
+        <div class="value blue">171835.20 元</div>
+      </div>
+      <div class="row">
+        <div class="label">开票金额合计</div>
+        <div class="value green">205549.20 元</div>
+      </div>
+      <div class="row">
+        <div class="label">差价（开票金额 - 总价）</div>
+        <div class="value orange">33714.00 元</div>
+      </div>
+    </div>
+
+    <div class="section-title">批次明细</div>
+    <div class="group table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th style="width: 13%;">批次</th>
+            <th style="width: 12%;">数量</th>
+            <th style="width: 17%;">单价</th>
+            <th style="width: 18%;">总价</th>
+            <th style="width: 20%;">开票金额</th>
+            <th style="width: 20%;">备注</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>第1批</td>
+            <td>7</td>
+            <td class="num">5934.43</td>
+            <td class="num">41541.00</td>
+            <td class="num">41541.00</td>
+            <td class="remark"></td>
+          </tr>
+          <tr>
+            <td>第2批</td>
+            <td>8</td>
+            <td class="num">6567.63</td>
+            <td class="num">52541.00</td>
+            <td class="num">52541.00</td>
+            <td class="remark"></td>
+          </tr>
+          <tr>
+            <td>第3批</td>
+            <td>5</td>
+            <td class="num">4120.00</td>
+            <td class="num">20600.00</td>
+            <td class="num">54314.00</td>
+            <td class="remark">已调整</td>
+          </tr>
+          <tr>
+            <td>第4批</td>
+            <td>3</td>
+            <td class="num">6474.40</td>
+            <td class="num">19423.20</td>
+            <td class="num">19423.20</td>
+            <td class="remark"></td>
+          </tr>
+          <tr>
+            <td>第5批</td>
+            <td>3</td>
+            <td class="num">12576.67</td>
+            <td class="num">37730.00</td>
+            <td class="num">37730.00</td>
+            <td class="remark"></td>
+          </tr>
+          <tr class="total">
+            <td>合计</td>
+            <td>26</td>
+            <td></td>
+            <td class="num">171835.20</td>
+            <td class="num">205549.20</td>
+            <td class="remark">差价 33714.00</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="footnote">说明：第 3 批开票金额为 54314.00 元，因此开票金额合计高于总价合计 33714.00 元。</div>
+  </div>
+</body>
+</html>
